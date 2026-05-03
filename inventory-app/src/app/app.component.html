@@ -1,0 +1,38 @@
+<nav class="fixed top-0 left-0 right-0 h-[60px] bg-white border-b border-gray-200 flex items-center justify-between px-8 z-50 shadow-sm">
+  <div class="flex items-center gap-2 text-xl font-bold text-indigo-500">
+    <span class="text-2xl">&#9632;</span>
+    <span class="tracking-tight">StockFlow</span>
+  </div>
+  <ul class="flex items-center gap-1 list-none m-0 p-0">
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="nav-active" ariaCurrentWhenActive="page"
+         class="block px-3.5 py-1.5 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors no-underline">
+        Dashboard
+      </a>
+    </li>
+    <li>
+      <a routerLink="/products" routerLinkActive="nav-active" ariaCurrentWhenActive="page"
+         class="block px-3.5 py-1.5 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors no-underline">
+        Productos
+      </a>
+    </li>
+    <li>
+      <a routerLink="/alerts" routerLinkActive="nav-active" ariaCurrentWhenActive="page"
+         class="block px-3.5 py-1.5 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors no-underline">
+        Alertas
+      </a>
+    </li>
+    <li>
+      <a routerLink="/movements/register" routerLinkActive="nav-active" ariaCurrentWhenActive="page"
+         class="block px-3.5 py-1.5 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors no-underline">
+        Registrar Movimiento
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<main class="min-h-screen pt-[60px] bg-gray-100">
+  <router-outlet />
+</main>
+
+<app-toast />
