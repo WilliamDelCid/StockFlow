@@ -1,0 +1,17 @@
+# Frontend
+inventory-app/node_modules/
+inventory-app/dist/
+inventory-app/.angular/
+
+# Backend
+inventory-service/target/
+inventory-service/.idea/
+
+# IDE
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+desktop.ini
+Thumbs.db
