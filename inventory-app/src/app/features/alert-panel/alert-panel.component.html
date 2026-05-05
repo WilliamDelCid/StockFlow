@@ -1,0 +1,100 @@
+<section class="p-8">
+  <h1 class="text-3xl font-bold text-gray-900 mb-2">Panel de Alertas</h1>
+
+  <div class="flex gap-3 my-4 mb-6">
+    <span class="px-3.5 py-1.5 rounded-full text-sm font-semibold bg-amber-100 text-amber-800">
+      Alertas bajas: {{ store.totalAlertsCount() - store.criticalAlertsCount() }}
+    </span>
+    <span class="px-3.5 py-1.5 rounded-full text-sm font-semibold bg-red-100 text-red-800">
+      Alertas criticas: {{ store.criticalAlertsCount() }}
+    </span>
+  </div>
+
+  @if (store.alerts().length === 0) {
+    <div class="text-center py-12 text-gray-400 text-base">
+      <p>No hay alertas de stock activas. &#127881;</p>
+    </div>
+  } @else {
+    <div class="flex flex-col gap-4 mb-8">
+      @for (alert of store.alerts(); track alert.productId) {
+        <div
+          class="rounded-xl px-5 py-5 shadow-sm border-l-[5px]"
+          [ngClass]="alert.severity === 'CRITICAL' ? 'border-red-500 bg-red-50' : 'border-amber-500 bg-amber-50'"
+        >
+          <div class="flex justify-between items-center mb-3">
+            <span class="font-semibold text-base text-gray-900">{{ alert.productName }}</span>
+            <span
+              class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide"
+              [ngClass]="alert.severity === 'CRITICAL' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800'"
+            >{{ alert.severity === 'CRITICAL' ? 'CRITICO' : 'BAJO' }}</span>
+          </div>
+          <div class="flex gap-8">
+            <div class="flex flex-col">
+              <span class="text-xs text-gray-500 uppercase tracking-wide">Stock actual</span>
+              <span
+                class="text-xl font-bold"
+                [ngClass]="alert.severity === 'CRITICAL' ? 'text-red-600' : 'text-gray-900'"
+              >{{ alert.currentStock }}</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-xs text-gray-500 uppercase tracking-wide">Stock mínimo</span>
+              <span class="text-xl font-bold text-gray-900">{{ alert.minStock }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="mt-10 pt-6 border-t border-gray-200" #statsViewport>
+    <h2 class="text-lg font-semibold text-gray-700 mb-6">Estadísticas Avanzadas</h2>
+    @defer (on viewport(statsViewport); prefetch on idle) {
+      <div class="bg-white rounded-xl p-6 shadow-sm">
+        <h3 class="text-base font-semibold text-gray-700 mb-4">Stock Actual vs Stock Mínimo</h3>
+        @for (alert of store.alerts(); track alert.productId) {
+          <div class="flex items-center gap-4 mb-4">
+            <span class="w-36 text-sm text-gray-700 font-medium shrink-0 truncate" [title]="alert.productName">
+              {{ alert.productName | slice:0:18 }}{{ alert.productName.length > 18 ? '...' : '' }}
+            </span>
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <div
+                  class="h-3.5 rounded-sm bg-indigo-500 min-w-[4px] transition-all duration-500"
+                  [style.width.%]="barWidth(alert.currentStock)"
+                  [title]="'Stock actual: ' + alert.currentStock"
+                ></div>
+                <span class="text-xs text-gray-500">{{ alert.currentStock }}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div
+                  class="h-3.5 rounded-sm bg-amber-500 min-w-[4px] transition-all duration-500"
+                  [style.width.%]="barWidth(alert.minStock)"
+                  [title]="'Stock mínimo: ' + alert.minStock"
+                ></div>
+                <span class="text-xs text-gray-500">{{ alert.minStock }}</span>
+              </div>
+            </div>
+          </div>
+        }
+        <div class="flex gap-6 mt-4 pt-3 border-t border-gray-100">
+          <span class="flex items-center gap-1.5 text-xs text-gray-500">
+            <span class="w-3 h-3 rounded-sm bg-indigo-500 inline-block"></span> Stock Actual
+          </span>
+          <span class="flex items-center gap-1.5 text-xs text-gray-500">
+            <span class="w-3 h-3 rounded-sm bg-amber-500 inline-block"></span> Stock Mínimo
+          </span>
+        </div>
+      </div>
+    } @placeholder {
+      <div class="skeleton-shimmer h-48 rounded-xl"></div>
+    } @loading {
+      <div class="flex justify-center items-center p-8">
+        <div class="w-9 h-9 border-[3px] border-gray-200 border-t-indigo-500 rounded-full spinner-animate"></div>
+      </div>
+    } @error {
+      <div class="bg-red-50 text-rose-800 border border-red-200 rounded-lg px-5 py-4 text-sm">
+        <p>No se pudieron cargar las estadísticas avanzadas.</p>
+      </div>
+    }
+  </div>
+</section>
