@@ -1,0 +1,113 @@
+<section class="p-8 max-w-2xl mx-auto">
+  <h1 class="text-3xl font-bold text-gray-900 mb-2">Registrar Movimiento</h1>
+
+  <div class="bg-white rounded-xl p-8 shadow-sm mt-6">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+      <div class="mb-6">
+        <label for="productId" class="block font-semibold text-gray-700 mb-1.5 text-sm">
+          Producto <span class="text-red-600">*</span>
+        </label>
+        <select
+          id="productId"
+          formControlName="productId"
+          class="w-full px-3 py-2.5 border border-gray-300 rounded-md text-sm bg-white outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-colors"
+        >
+          <option value="">-- Seleccione un producto --</option>
+          @for (product of store.products(); track product.id) {
+            <option [value]="product.id">
+              [{{ product.sku }}] {{ product.name }} (Stock: {{ product.currentStock }})
+            </option>
+          }
+        </select>
+        @if (productIdCtrl.invalid && (productIdCtrl.dirty || productIdCtrl.touched)) {
+          <span class="block text-red-600 text-xs mt-1">Debe seleccionar un producto.</span>
+        }
+      </div>
+
+      <div class="mb-6">
+        <label class="block font-semibold text-gray-700 mb-1.5 text-sm">
+          Tipo de Movimiento <span class="text-red-600">*</span>
+        </label>
+        <div class="flex gap-6">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" formControlName="type" value="IN" class="accent-indigo-500 w-4 h-4" />
+            <span class="text-sm font-medium text-green-600">&#8593; Entrada (IN)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" formControlName="type" value="OUT" class="accent-indigo-500 w-4 h-4" />
+            <span class="text-sm font-medium text-red-600">&#8595; Salida (OUT)</span>
+          </label>
+        </div>
+        @if (typeCtrl.invalid && (typeCtrl.dirty || typeCtrl.touched)) {
+          <span class="block text-red-600 text-xs mt-1">Debe seleccionar un tipo.</span>
+        }
+      </div>
+
+      <div class="mb-6">
+        <label for="quantity" class="block font-semibold text-gray-700 mb-1.5 text-sm">
+          Cantidad <span class="text-red-600">*</span>
+        </label>
+        <input
+          id="quantity"
+          type="number"
+          formControlName="quantity"
+          class="w-full px-3 py-2.5 border border-gray-300 rounded-md text-sm bg-white outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-colors"
+          placeholder="Ej: 10"
+          min="1"
+        />
+        @if (quantityCtrl.invalid && (quantityCtrl.dirty || quantityCtrl.touched)) {
+          @if (quantityCtrl.errors?.['required']) {
+            <span class="block text-red-600 text-xs mt-1">La cantidad es requerida.</span>
+          }
+          @if (quantityCtrl.errors?.['min']) {
+            <span class="block text-red-600 text-xs mt-1">La cantidad debe ser al menos 1.</span>
+          }
+        }
+      </div>
+
+      <div class="mb-6">
+        <label for="reason" class="block font-semibold text-gray-700 mb-1.5 text-sm">
+          Motivo <span class="text-red-600">*</span>
+        </label>
+        <input
+          id="reason"
+          type="text"
+          formControlName="reason"
+          class="w-full px-3 py-2.5 border border-gray-300 rounded-md text-sm bg-white outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-colors"
+          placeholder="Ej: Compra de proveedor, Venta al cliente..."
+        />
+        @if (reasonCtrl.invalid && (reasonCtrl.dirty || reasonCtrl.touched)) {
+          @if (reasonCtrl.errors?.['required']) {
+            <span class="block text-red-600 text-xs mt-1">El motivo es requerido.</span>
+          }
+          @if (reasonCtrl.errors?.['minlength']) {
+            <span class="block text-red-600 text-xs mt-1">El motivo debe tener al menos 3 caracteres.</span>
+          }
+        }
+      </div>
+
+      <div class="flex gap-4 mt-8 flex-wrap">
+        <button
+          type="submit"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-500 text-white font-medium rounded-md hover:bg-indigo-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-base"
+          [disabled]="form.invalid || store.loading()"
+        >
+          @if (store.loading()) {
+            <span class="inline-block w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full spinner-animate"></span>
+            Procesando...
+          } @else {
+            Registrar Movimiento
+          }
+        </button>
+        <button
+          type="button"
+          class="inline-flex items-center px-4 py-2 bg-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          (click)="form.reset({ type: 'IN' })"
+          [disabled]="store.loading()"
+        >Limpiar</button>
+      </div>
+
+    </form>
+  </div>
+</section>
