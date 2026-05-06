@@ -1,0 +1,25 @@
+<div class="fixed bottom-6 right-6 z-[9999] flex flex-col gap-3 max-w-sm w-[calc(100vw-3rem)]">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div
+      class="flex items-center gap-3 px-4 py-3.5 rounded-xl shadow-lg text-sm font-medium toast-animate border-l-4"
+      [ngClass]="{
+        'bg-emerald-50 text-emerald-800 border-green-500': toast.type === 'success',
+        'bg-red-50 text-rose-900 border-red-500': toast.type === 'error',
+        'bg-amber-50 text-amber-900 border-amber-500': toast.type === 'warning'
+      }"
+      role="alert"
+    >
+      <span class="text-base shrink-0">
+        @if (toast.type === 'success') { &#10003; }
+        @if (toast.type === 'error') { &#10007; }
+        @if (toast.type === 'warning') { &#9888; }
+      </span>
+      <span class="flex-1 leading-snug">{{ toast.message }}</span>
+      <button
+        class="bg-transparent border-0 text-lg cursor-pointer opacity-60 hover:opacity-100 shrink-0 px-1 text-inherit"
+        (click)="toastService.remove(toast.id)"
+        aria-label="Cerrar"
+      >&times;</button>
+    </div>
+  }
+</div>
